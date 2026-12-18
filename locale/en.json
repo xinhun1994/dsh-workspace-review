@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Workspace review",
+    "description": "Operations inside the workspace run directly. Writes, deletions, commands, remote hosts, databases, external services and code execution outside it are classified by AI and then reviewed by you, with per-session auto-allow or auto-deny for the same type.",
+    "detail": "With the “workspace-review” permission mode selected, the plugin checks every tool call before execution: anything inside the workspace runs directly, and read-only operations outside it (reading files, listing directories, read-only shell, ssh_read_file, db_query, mcp__*__list_* and similar) also run directly. Writes, deletions, command execution, remote hosts, databases, external services and code execution outside the workspace are first classified by the current session model, which produces a title and a summary, then a dialog offers “Allow once / Allow all of this type / Deny once / Deny all of this type”. Every decision is written to a local audit log that can be viewed and cleared from the “Workspace review” page in the sidebar. Per-type rules live in memory only and apply to the current session."
+  },
+  "dialog": {
+    "waiting": "Waiting for review",
+    "aiAnalyzed": "AI analyzed",
+    "ruleSummary": "Rule summary",
+    "onceAllow": "Allow once",
+    "typeAllow": "Allow all of this type",
+    "onceDeny": "Deny once",
+    "typeDeny": "Deny all of this type",
+    "more": "{count} more pending request(s)",
+    "note": "“This type” applies to the current session only and is cleared when the session ends.",
+    "tool": "Tool"
+  }
+}

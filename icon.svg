@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Workspace review">
+  <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8 20 5.6v6.6c0 4.3-3.1 7.4-8 9.6-4.9-2.2-8-5.3-8-9.6V5.6z" />
+  <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.1a2.6 2.6 0 1 1 3.8 2.3c-.8.45-1.3.95-1.3 1.85v.35" />
+  <circle cx="12" cy="16.6" r="0.95" fill="currentColor" />
+</svg>

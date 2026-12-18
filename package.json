@@ -1,0 +1,44 @@
+{
+  "name": "dsh-workspace-review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "工作区审核：工作区内直接放行；工作区外的写入、删除、命令、远程主机、数据库、外部服务与代码执行先由 AI 归类，再由你四选一审核，同类型可在本会话内自动通过或拒绝。",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none \"test/*.test.mjs\" \"test/smoke.mjs\""
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "policy.js",
+    "classifier.js",
+    "store.js",
+    "http-api.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "docs",
+    "icon.svg",
+    "locale/*.json",
+    "test"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

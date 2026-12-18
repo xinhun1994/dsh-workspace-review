@@ -1,0 +1,36 @@
+# @AI-Begin Aa2Bb 20261209 Claude Code
+# dsh-workspace-review bundle 层 patch。
+#
+# 1) 插入插件自身行（classifier / aiTimeoutMs / decisionTimeoutMs 为默认配置）。
+# 2) 把「工作区审核」并入 permission-presets 的预设表。
+#    注意：cordis patch 的 config 是**整字段替换**而非深合并，因此这里必须重述
+#    dsh-base 原有的三个预设；若 profile 层（profiles/<p>/cordis.patch.yml）后续
+#    出现 id: permission 的覆盖项，会整体接管该表，需把 workspace-review 一并写进去。
+- insert:
+    - id: workspace-review
+      name: 'dsh-workspace-review'
+      config:
+        classifier: ai          # ai | rules
+        aiTimeoutMs: 8000
+        decisionTimeoutMs: 900000
+# @AI-End Aa2Bb 20261209 Claude Code
+# @AI-Begin Xm7Qa 20261209 Claude Code
+- id: permission
+  name: '@deepseek-ai/dsh-permission-presets'
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+      workspace-review:
+        sandbox: danger-full-access
+        approval: ask
+        name: 工作区审核
+        description: 工作区内直接放行；工作区外的写入/命令/远程/数据库等操作先由 AI 归类，再由你四选一审核，同类型可在本会话内自动通过或拒绝。
+# @AI-End Xm7Qa 20261209 Claude Code
