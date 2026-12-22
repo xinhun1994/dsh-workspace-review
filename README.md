@@ -40,6 +40,14 @@ DSH 原有的三个权限模式里，`workspace-write` 每次访问工作区外�
 
 侧栏「工作区审核」页面展示全部审核记录（时间、类型、标题、会话、结果、来源），支持按结果与来源筛选、刷新和清空。
 
+## 插件版本与升级
+
+审核页底部展示本插件（`dsh-workspace-review`）的本地版本、GitHub Release 最新版本与更新状态；有新版本时可一键升级（点击后二次确认）。
+
+- 版本检测与升级由 `dsh-plugin-groups` 提供的同源路由统一完成：`GET /api/dsh-plugin-groups/versions/list`、`POST /api/dsh-plugin-groups/versions/upgrade`（body `{ name: 'dsh-workspace-review' }`），本插件只做展示与调用。
+- 未安装 `dsh-plugin-groups` 或路由不可用（404 / 请求异常）时，版本区降级显示「版本中心未启用」，不影响审核记录页其它功能。
+- 升级运行态在面板内共享，关闭再打开面板不会丢失升级中状态或结果；检查失败时展示「检查失败」及详情。
+
 ### 与其它覆盖 `permission` 的 bundle 冲突
 
 `cordis.patch.yml` 的 `config` 是**整字段替换**而非深合并，因此本文件重述了 `dsh-base` 原有的三个预设。若同时安装 `dsh-auto-approve` 这类同样覆盖 `id: permission` 的 bundle，两者会互相覆盖预设表（后加载者生效），**不要同时启用**。若 profile 层（`profiles/<p>/cordis.patch.yml`）出现 `id: permission` 的覆盖项，也会整体接管预设表，需要把 `workspace-review` 一并写进去。
